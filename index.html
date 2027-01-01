@@ -10,38 +10,50 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#0b0f14; --panel:#121922; --line:#1f2a36; --text:#e6edf3; --muted:#8b98a5;
-    --accent:#f5a524; --accent2:#2bb3ff;
+    --bg:#f7f5f2; --panel:#ffffff; --line:#e4e1ec; --text:#1e2440; --muted:#5a6178;
+    --accent:#d9822b; --accent2:#4a9fd8;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html,body{height:100%}
   body{
     font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
-    background:
-      radial-gradient(1200px 600px at 80% -10%, rgba(43,179,255,.10), transparent 60%),
-      radial-gradient(900px 500px at -10% 110%, rgba(245,165,36,.08), transparent 60%),
-      var(--bg);
-    color:var(--text); min-height:100vh; display:flex; flex-direction:column;
+    background:linear-gradient(160deg,#fdf8f3 0%,#f3f1fb 50%,#eef7fb 100%); color:var(--text); min-height:100vh; display:flex; flex-direction:column; overflow-x:hidden;
   }
-  body::before{ /* engineering grid */
-    content:""; position:fixed; inset:0; pointer-events:none;
-    background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
-    background-size:48px 48px; opacity:.25;
-    mask-image:radial-gradient(ellipse at center, #000 30%, transparent 75%);
-  }
+  /* colourful moving aurora blobs */
+  .bg{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+  .blob{position:absolute;border-radius:50%;filter:blur(100px);opacity:.45;animation:float 18s ease-in-out infinite alternate}
+  .b1{width:55vw;height:55vw;background:#ffd6b0;top:-15vw;left:-10vw}
+  .b2{width:50vw;height:50vw;background:#d9ccf5;top:-10vw;right:-15vw;animation-duration:22s}
+  .b3{width:45vw;height:45vw;background:#bfe6f5;bottom:-20vw;left:20vw;animation-duration:26s}
+  .b4{width:35vw;height:35vw;background:#f7cde0;bottom:-10vw;right:-5vw;animation-duration:20s}
+  @keyframes float{0%{transform:translate(0,0) scale(1)}50%{transform:translate(6vw,4vw) scale(1.15)}100%{transform:translate(-4vw,6vw) scale(.95)}}
+  /* 3D perspective rail floor */
+  .floor-wrap{position:absolute;left:0;right:0;bottom:0;height:48vh;perspective:260px;perspective-origin:50% 0;overflow:hidden;
+    -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 45%);mask-image:linear-gradient(to bottom,transparent 0,#000 45%)}
+  .floor{position:absolute;left:-100%;width:300%;top:0;height:300%;transform-origin:50% 0;transform:rotateX(72deg);
+    background-image:
+      linear-gradient(rgba(74,159,216,.35) 2px,transparent 2px),
+      linear-gradient(90deg,rgba(150,120,200,.25) 2px,transparent 2px);
+    background-size:100% 70px, 90px 100%;
+    animation:floor 1.2s linear infinite}
+  .floor::before,.floor::after{content:"";position:absolute;top:0;bottom:0;width:10px;border-radius:5px;
+    background:linear-gradient(#f2b27a,#e39ab8);box-shadow:0 0 14px rgba(242,178,122,.6);opacity:.8}
+  .floor::before{left:calc(50% - 140px)} .floor::after{left:calc(50% + 130px)}
+  @keyframes floor{to{background-position:0 70px,0 0}}
+  .vignette{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 35%,rgba(255,255,255,.35) 20%,transparent 80%)}
   header{display:flex;align-items:center;justify-content:space-between;padding:28px 6vw;position:relative;z-index:1}
   .logo{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.5px;font-size:1.15rem}
   .logo svg{width:38px;height:38px}
   .logo span{color:var(--accent)}
-  .status{font-family:"JetBrains Mono",monospace;font-size:.78rem;color:var(--muted);display:flex;align-items:center;gap:8px;
-    border:1px solid var(--line);padding:6px 12px;border-radius:999px;background:rgba(18,25,34,.7)}
+  .status{font-family:"JetBrains Mono",monospace;font-size:.78rem;color:var(--muted);backdrop-filter:blur(10px);display:flex;align-items:center;gap:8px;
+    border:1px solid var(--line);padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.7)}
   .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 rgba(245,165,36,.7);animation:pulse 1.8s infinite}
   @keyframes pulse{70%{box-shadow:0 0 0 10px rgba(245,165,36,0)}100%{box-shadow:0 0 0 0 rgba(245,165,36,0)}}
 
   main{flex:1;display:flex;flex-direction:column;justify-content:center;padding:20px 6vw 40px;position:relative;z-index:1;max-width:1200px;width:100%;margin:0 auto}
   .eyebrow{font-family:"JetBrains Mono",monospace;color:var(--accent);font-size:.85rem;letter-spacing:2px;text-transform:uppercase;margin-bottom:18px}
   h1{font-size:clamp(2.2rem,5.5vw,4.2rem);line-height:1.05;font-weight:800;max-width:16ch}
-  h1 em{font-style:normal;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  h1 em{font-style:normal;background:linear-gradient(90deg,#e0893a,#c46a9e,#4a9fd8);-webkit-background-clip:text;background-clip:text;color:transparent}
   .lead{margin-top:22px;color:var(--muted);font-size:1.08rem;line-height:1.65;max-width:62ch}
 
   /* rail animation */
@@ -50,8 +62,8 @@
     background:
       linear-gradient(var(--muted),var(--muted)) top/100% 2px no-repeat,
       linear-gradient(var(--muted),var(--muted)) bottom/100% 2px no-repeat,
-      repeating-linear-gradient(90deg,#3a4756 0 6px,transparent 6px 26px);
-    opacity:.6}
+      repeating-linear-gradient(90deg,#b9b3c9 0 6px,transparent 6px 26px);
+    opacity:.8}
   .train{position:absolute;bottom:22px;left:-220px;width:200px;height:38px;animation:run 7s linear infinite}
   @keyframes run{to{left:100%}}
   .progress{height:3px;background:var(--line);border-radius:3px;overflow:hidden;position:absolute;left:0;right:0;bottom:0}
@@ -59,13 +71,13 @@
   @keyframes load{0%{transform:translateX(-100%)}100%{transform:translateX(300%)}}
 
   .pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-  .card{background:rgba(18,25,34,.85);border:1px solid var(--line);border-radius:14px;padding:22px;transition:border-color .2s,transform .2s}
-  .card:hover{border-color:rgba(245,165,36,.5);transform:translateY(-2px)}
+  .card{background:rgba(255,255,255,.6);box-shadow:0 8px 30px rgba(60,50,110,.08);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.9);border-radius:14px;padding:22px;transition:border-color .2s,transform .2s}
+  .card:hover{border-color:rgba(217,130,43,.5);transform:translateY(-2px)}
   .card svg{width:30px;height:30px;color:var(--accent);margin-bottom:14px}
   .card h3{font-size:1.02rem;margin-bottom:8px}
   .card p{color:var(--muted);font-size:.92rem;line-height:1.55}
 
-  footer{position:relative;z-index:1;padding:22px 6vw;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;color:var(--muted);font-size:.85rem}
+  footer{position:relative;z-index:1;padding:22px 6vw;border-top:1px solid var(--line);background:rgba(255,255,255,.55);backdrop-filter:blur(10px);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;color:var(--muted);font-size:.85rem}
   footer a{color:var(--text);text-decoration:none;border-bottom:1px dashed var(--muted)}
   footer a:hover{color:var(--accent);border-color:var(--accent)}
 
@@ -76,12 +88,13 @@
 </style>
 </head>
 <body>
+<div class="bg" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div><div class="floor-wrap"><div class="floor"></div></div><div class="vignette"></div></div>
 <header>
   <div class="logo">
     <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
-      <circle cx="20" cy="20" r="18" stroke="#f5a524" stroke-width="2.5"/>
-      <circle cx="20" cy="20" r="6" stroke="#2bb3ff" stroke-width="2.5"/>
-      <path d="M20 2v8M20 30v8M2 20h8M30 20h8M7.3 7.3l5.6 5.6M27.1 27.1l5.6 5.6M7.3 32.7l5.6-5.6M27.1 12.9l5.6-5.6" stroke="#f5a524" stroke-width="2"/>
+      <circle cx="20" cy="20" r="18" stroke="#d9822b" stroke-width="2.5"/>
+      <circle cx="20" cy="20" r="6" stroke="#4a9fd8" stroke-width="2.5"/>
+      <path d="M20 2v8M20 30v8M2 20h8M30 20h8M7.3 7.3l5.6 5.6M27.1 27.1l5.6 5.6M7.3 32.7l5.6-5.6M27.1 12.9l5.6-5.6" stroke="#d9822b" stroke-width="2"/>
     </svg>
     RIONEX <span>R&amp;D</span> SYSTEMS
   </div>
@@ -95,12 +108,12 @@
 
   <div class="track" aria-hidden="true">
     <svg class="train" viewBox="0 0 200 38" fill="none">
-      <path d="M4 30V12c0-5 4-9 9-9h150c14 0 26 8 33 22l2 5H4z" fill="#1a2430" stroke="#f5a524" stroke-width="2"/>
-      <rect x="18" y="10" width="26" height="10" rx="2" fill="#2bb3ff" opacity=".8"/>
-      <rect x="54" y="10" width="26" height="10" rx="2" fill="#2bb3ff" opacity=".8"/>
-      <rect x="90" y="10" width="26" height="10" rx="2" fill="#2bb3ff" opacity=".8"/>
-      <rect x="126" y="10" width="26" height="10" rx="2" fill="#2bb3ff" opacity=".8"/>
-      <path d="M4 26h194" stroke="#f5a524" stroke-width="1.5"/>
+      <path d="M4 30V12c0-5 4-9 9-9h150c14 0 26 8 33 22l2 5H4z" fill="#ffffff" stroke="#d9822b" stroke-width="2"/>
+      <rect x="18" y="10" width="26" height="10" rx="2" fill="#4a9fd8" opacity=".75"/>
+      <rect x="54" y="10" width="26" height="10" rx="2" fill="#4a9fd8" opacity=".75"/>
+      <rect x="90" y="10" width="26" height="10" rx="2" fill="#4a9fd8" opacity=".75"/>
+      <rect x="126" y="10" width="26" height="10" rx="2" fill="#4a9fd8" opacity=".75"/>
+      <path d="M4 26h194" stroke="#d9822b" stroke-width="1.5"/>
       <circle cx="30" cy="34" r="4" fill="#8b98a5"/><circle cx="50" cy="34" r="4" fill="#8b98a5"/>
       <circle cx="150" cy="34" r="4" fill="#8b98a5"/><circle cx="170" cy="34" r="4" fill="#8b98a5"/>
     </svg>
